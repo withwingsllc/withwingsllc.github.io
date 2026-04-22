@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>With Wings LLC | 合同会社ウィズウイングス</title>
+  <meta name="description" content="PR-driven import business based in Okayama, Japan. 岡山発、PRの力で地方と世界をつなぐ。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0e0e0e;
+      --charcoal:#1e1e1e;
+      --mid:     #3a3a3a;
+      --grey:    #888;
+      --light:   #f5f4f1;
+      --white:   #ffffff;
+      --accent:  #1a1a1a;
+      --rule:    #d0cec9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      color: var(--black);
+      background: var(--white);
+      font-size: 15px;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 68px;
+      background: rgba(14,14,14,0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: .12em;
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex; gap: 2.4rem; list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .85rem;
+      letter-spacing: .18em;
+      color: rgba(255,255,255,.78);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      height: 100vh; min-height: 600px;
+      display: flex; align-items: center; justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('images/seminar.png');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(.38);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 8%;
+      max-width: 860px;
+    }
+
+    .hero-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .75rem;
+      letter-spacing: .3em;
+      color: rgba(255,255,255,.55);
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-title-ja {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: .6rem;
+      letter-spacing: .04em;
+    }
+
+    .hero-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3vw, 2.5rem);
+      font-weight: 400;
+      color: rgba(255,255,255,.72);
+      letter-spacing: .08em;
+      margin-bottom: 2.4rem;
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: .88rem;
+      color: rgba(255,255,255,.58);
+      line-height: 2;
+      max-width: 520px;
+      border-left: 2px solid rgba(255,255,255,.25);
+      padding-left: 1.2rem;
+    }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: rgba(255,255,255,.4);
+      font-size: .7rem; letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: rgba(255,255,255,.25);
+      animation: scrollDown 1.6s ease infinite;
+    }
+
+    @keyframes scrollDown {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      50.1%{ transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 110px 5%; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: .5rem;
+    }
+
+    .section-rule {
+      display: block;
+      width: 36px; height: 1px;
+      background: var(--black);
+      margin: 0 auto .9rem;
+    }
+
+    .section-title-ja {
+      font-family: 'Noto Serif JP', serif;
+      font-size: .88rem;
+      color: var(--grey);
+      letter-spacing: .12em;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-photo {
+      position: relative;
+    }
+
+    .about-photo img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .about-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--light);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--grey);
+      font-size: .8rem;
+      letter-spacing: .1em;
+    }
+
+    .about-text h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 1.6rem;
+    }
+
+    .about-text h3 .en {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--grey);
+      letter-spacing: .1em;
+      font-style: italic;
+      margin-top: .3rem;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      font-size: .9rem;
+      color: var(--mid);
+    }
+
+    .about-text p.en {
+      font-size: .83rem;
+      color: var(--grey);
+      border-top: 1px solid var(--rule);
+      padding-top: 1rem;
+      margin-top: 1.4rem;
+    }
+
+    .about-badge {
+      display: inline-block;
+      margin-top: 1.6rem;
+      padding: .4rem 1rem;
+      border: 1px solid var(--rule);
+      font-size: .72rem;
+      letter-spacing: .15em;
+      color: var(--mid);
+      text-transform: uppercase;
+    }
+
+    /* ─── SERVICE ─── */
+    #service { background: var(--light); }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 48px 40px;
+    }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--rule);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .service-title-ja {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: .3rem;
+    }
+
+    .service-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .85rem;
+      color: var(--grey);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+    }
+
+    .service-desc {
+      font-size: .87rem;
+      color: var(--mid);
+      line-height: 1.9;
+      margin-bottom: .8rem;
+    }
+
+    .service-desc.en {
+      font-size: .82rem;
+      color: var(--grey);
+      border-top: 1px solid var(--rule);
+      padding-top: .8rem;
+      margin-top: .8rem;
+    }
+
+    /* ─── WORKS ─── */
+    #works { background: var(--white); }
+
+    .works-section {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .works-block {
+      margin-bottom: 90px;
+    }
+
+    .works-block:last-child { margin-bottom: 0; }
+
+    .works-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .78rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--grey);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: .7rem;
+      margin-bottom: 2.4rem;
+    }
+
+    /* CROWDFUNDING */
+    .cf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .cf-card {
+      border: 1px solid var(--rule);
+    }
+
+    .cf-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .cf-info {
+      padding: 24px 28px;
+    }
+
+    .cf-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: .4rem;
+    }
+
+    .cf-title-en {
+      font-size: .78rem;
+      color: var(--grey);
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .cf-stats {
+      display: flex; gap: 1.6rem;
+      margin-bottom: .8rem;
+    }
+
+    .cf-stat {
+      text-align: center;
+    }
+
+    .cf-stat .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--black);
+      display: block;
+    }
+
+    .cf-stat .label {
+      font-size: .7rem;
+      color: var(--grey);
+      letter-spacing: .1em;
+    }
+
+    .cf-badge {
+      display: inline-block;
+      background: var(--black);
+      color: var(--white);
+      font-size: .7rem;
+      padding: .25rem .7rem;
+      letter-spacing: .1em;
+    }
+
+    .cf-desc {
+      font-size: .8rem;
+      color: var(--grey);
+      margin-top: .8rem;
+      line-height: 1.7;
+    }
+
+    /* MEDIA */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .media-card {
+      background: var(--light);
+      overflow: hidden;
+    }
+
+    .media-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s ease;
+    }
+
+    .media-card:hover img { transform: scale(1.03); }
+
+    .media-caption {
+      padding: 16px 20px;
+    }
+
+    .media-source {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .88rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: .25rem;
+    }
+
+    .media-date {
+      font-size: .75rem;
+      color: var(--grey);
+    }
+
+    /* SNS BLOCK */
+    .sns-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .sns-photo-wrap img {
+      width: 100%;
+      object-fit: cover;
+      display: block;
+      aspect-ratio: 4/3;
+    }
+
+    .sns-stats {
+      display: flex; flex-direction: column; gap: 1.6rem;
+    }
+
+    .stat-row {
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1.4rem;
+    }
+
+    .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: .3rem;
+    }
+
+    .stat-desc-ja {
+      font-family: 'Noto Serif JP', serif;
+      font-size: .88rem;
+      font-weight: 600;
+      margin-bottom: .2rem;
+    }
+
+    .stat-desc-en {
+      font-size: .78rem;
+      color: var(--grey);
+    }
+
+    /* SUGAWARA */
+    .sugawara-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .sugawara-wrap img {
+      width: 100%;
+      object-fit: cover;
+      display: block;
+      aspect-ratio: 16/10;
+    }
+
+    .sugawara-text h4 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: .6rem;
+    }
+
+    .sugawara-text p {
+      font-size: .85rem;
+      color: var(--mid);
+      margin-bottom: .5rem;
+    }
+
+    .sugawara-text p.en {
+      font-size: .8rem;
+      color: var(--grey);
+    }
+
+    /* ─── COMPANY ─── */
+    #company { background: var(--charcoal); }
+
+    #company .section-title-en { color: var(--white); }
+    #company .section-rule { background: rgba(255,255,255,.3); }
+    #company .section-title-ja { color: rgba(255,255,255,.45); }
+
+    .company-table {
+      max-width: 720px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .company-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding: 1.2rem 0;
+    }
+
+    .company-row:first-child { border-top: 1px solid rgba(255,255,255,.1); }
+
+    .company-key {
+      font-size: .78rem;
+      letter-spacing: .12em;
+      color: rgba(255,255,255,.4);
+      text-transform: uppercase;
+      padding-top: .1rem;
+    }
+
+    .company-val {
+      font-size: .88rem;
+      color: rgba(255,255,255,.85);
+      line-height: 1.8;
+    }
+
+    .company-val .ja { display: block; }
+    .company-val .en { display: block; font-size: .78rem; color: rgba(255,255,255,.4); }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--light); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      background: var(--white);
+      padding: 52px 44px;
+    }
+
+    .contact-card.dark {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .contact-lang {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .78rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 1.4rem;
+    }
+
+    .contact-card.dark .contact-lang { color: rgba(255,255,255,.4); }
+
+    .contact-card h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: .8rem;
+    }
+
+    .contact-card.dark h3 { color: var(--white); }
+
+    .contact-card p {
+      font-size: .84rem;
+      color: var(--mid);
+      margin-bottom: 1rem;
+      line-height: 1.9;
+    }
+
+    .contact-card.dark p { color: rgba(255,255,255,.6); }
+
+    .contact-note {
+      font-size: .76rem;
+      color: var(--grey);
+      margin-top: .4rem;
+    }
+
+    .contact-card.dark .contact-note { color: rgba(255,255,255,.35); }
+
+    .contact-btn {
+      display: inline-block;
+      margin-top: 1.8rem;
+      padding: .9rem 2.4rem;
+      background: var(--black);
+      color: var(--white);
+      font-size: .78rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'Cormorant Garamond', serif;
+      transition: opacity .2s;
+    }
+
+    .contact-btn:hover { opacity: .75; }
+
+    .contact-card.dark .contact-btn {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .contact-addr {
+      margin-top: 2.4rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--rule);
+      font-size: .8rem;
+      color: var(--grey);
+      line-height: 2;
+    }
+
+    .contact-card.dark .contact-addr {
+      border-top-color: rgba(255,255,255,.1);
+      color: rgba(255,255,255,.35);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      color: rgba(255,255,255,.35);
+      text-align: center;
+      padding: 2.4rem 5%;
+      font-size: .72rem;
+      letter-spacing: .12em;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      section { padding: 72px 5%; }
+
+      nav { padding: 0 4%; }
+
+      .nav-links { display: none; }
+
+      .about-grid,
+      .cf-grid,
+      .media-grid,
+      .sns-grid,
+      .sugawara-wrap,
+      .contact-grid,
+      .service-grid { grid-template-columns: 1fr; }
+
+      .company-row { grid-template-columns: 120px 1fr; }
+
+      .hero-content { padding: 0 5%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#hero" class="nav-logo">With Wings LLC</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#service">Service</a></li>
+    <li><a href="#works">Works</a></li>
+    <li><a href="#company">Company</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-label">合同会社ウィズウイングス &nbsp;|&nbsp; Okayama, Japan</p>
+    <h1 class="hero-title-ja">地方から、世界へ。</h1>
+    <p class="hero-title-en">From Local Japan to the World.</p>
+    <p class="hero-sub">
+      With Wings LLC is a PR-driven import business based in Okayama, Japan.<br>
+      Small in size. Serious in results.
+    </p>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-title-en">About</span>
+    <span class="section-rule"></span>
+    <span class="section-title-ja">私たちについて</span>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-photo">
+      <img src="images/michiko-profile.jpg" alt="柴田道子 / Michiko Shibata" style="width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;display:block;">
+    </div>
+    <div class="about-text">
+      <h3>
+        PRの力で、地方と世界をつなぐ。
+        <span class="en">Connecting Regional Japan with the World Through PR.</span>
+      </h3>
+      <p>
+        代表の柴田道子は、教育者としてのバックグラウンドを持ち、
+        2022年よりPRコンサルタント・動画プロデューサーとして活動しています。
+      </p>
+      <p>
+        プレスリリースによるメディア掲載、動画制作、SNS運用を軸に、
+        岡山を拠点として地方中小企業の集客支援を行ってきました。
+      </p>
+      <p>
+        現在は輸入ビジネスに参入し、海外の優れた製品を
+        日本市場に届けるパートナーを探しています。
+      </p>
+      <p class="en">
+        Michiko Shibata, founder of With Wings LLC, brings a background
+        in education and over 3 years of experience in PR consulting
+        and video production.<br><br>
+        Based in Okayama, Japan, she has helped regional SMEs gain
+        media coverage and grow their customer base through press releases,
+        video content, and social media strategy.<br><br>
+        She is now entering the import business, seeking overseas brands
+        with strong potential for the Japanese market.
+      </p>
+      <span class="about-badge">Okayama, Japan &nbsp;·&nbsp; Est. 2022</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICE ─── -->
+<section id="service">
+  <div class="section-header">
+    <span class="section-title-en">Service</span>
+    <span class="section-rule"></span>
+    <span class="section-title-ja">事業内容</span>
+  </div>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <p class="service-title-ja">PR・メディア戦略</p>
+      <p class="service-title-en">PR &amp; Media Strategy</p>
+      <p class="service-desc">
+        プレスリリースの作成・配信から、新聞・テレビ・ラジオへのメディア露出まで一貫して支援します。動画制作・SNS運用・AIコンテンツ開発にも対応し、代行だけでなく内製化のための研修も承ります。
+      </p>
+      <p class="service-desc en">
+        We handle everything from press release writing to securing coverage in newspapers, TV, and radio. Our services extend to video production, SNS management, and AI content development — including in-house training programs for clients who want to build their own capabilities.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <p class="service-title-ja">輸入・日本市場参入支援</p>
+      <p class="service-title-en">Import &amp; Japan Market Entry</p>
+      <p class="service-desc">
+        海外の優れた製品を日本市場に届けるパートナーとして、Makuakeなどのクラウドファンディングを活用したプロモーション販売から、一般販路への展開まで伴走します。PRのプロとして、商品を「売れる形」で日本に紹介します。
+      </p>
+      <p class="service-desc en">
+        We partner with overseas brands to bring their products to Japan — from crowdfunding campaigns on Makuake to full retail distribution. Our PR expertise means your product doesn't just arrive in Japan; it gets noticed.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <p class="service-title-ja">輸出・海外市場参入支援</p>
+      <p class="service-title-en">Export &amp; Overseas Market Entry</p>
+      <p class="service-desc">
+        日本国内の魅力的な商品・サービスを、KickstarterやIndiegogoなど海外クラウドファンディングプラットフォームへ展開するご支援をします。日本の「ものづくり」の価値を世界に届けたい事業者様のパートナーになります。
+      </p>
+      <p class="service-desc en">
+        We support Japanese businesses looking to reach global markets through overseas crowdfunding platforms such as Kickstarter and Indiegogo. If you have a great Japanese product and want the world to know about it, we can help make that happen.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <p class="service-title-ja">AI活用研修</p>
+      <p class="service-title-en">AI Business Training</p>
+      <p class="service-desc">
+        企業・個人事業主を対象に、Claude CodeをはじめとするAIツールの業務活用研修を提供します。「AIを使いこなす内製化」を目標に、座学だけでなく実際の業務課題を題材にした実践型プログラムです。
+      </p>
+      <p class="service-desc en">
+        We offer AI utilization training for businesses and sole proprietors, with a focus on practical tools including Claude Code. Our programs are hands-on, using real business challenges as learning material — not just theory.
+      </p>
+    </div>
+
+    <div class="service-card" style="grid-column: 1 / -1;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;">
+        <div>
+          <div class="service-num">05</div>
+          <p class="service-title-ja">NOSTALGIA JAPAN</p>
+          <p class="service-title-en">Hotel Content &amp; Reach Program</p>
+        </div>
+        <div style="padding-top:1rem;">
+          <p class="service-desc">
+            全国の宿泊施設を無料で撮影し、TikTok・YouTube・Instagramで発信するコンテンツマーケティング事業です。「47都道府県の宿を毎日紹介」をコンセプトに、宿泊施設の新規集客を動画とSNSの力で支援します。
+          </p>
+          <p class="service-desc en">
+            NOSTALGIA JAPAN is a content marketing program where we visit hotels and ryokan across Japan at no cost, producing short-form videos distributed on TikTok, YouTube, and Instagram. Our concept — "A different inn from every prefecture, every day" — drives organic reach and new bookings for accommodation businesses.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── WORKS ─── -->
+<section id="works">
+  <div class="section-header">
+    <span class="section-title-en">Works</span>
+    <span class="section-rule"></span>
+    <span class="section-title-ja">実績</span>
+  </div>
+
+  <div class="works-section">
+
+    <!-- CROWDFUNDING -->
+    <div class="works-block">
+      <p class="works-label">Crowdfunding Support &nbsp;/&nbsp; クラウドファンディング支援</p>
+      <div class="cf-grid">
+
+        <div class="cf-card">
+          <img src="images/readyfor-saido.png" alt="済渡寺 桃源郷プロジェクト Readyfor">
+          <div class="cf-info">
+            <p class="cf-title">済渡寺 桃源郷プロジェクト</p>
+            <p class="cf-title-en">Saido-ji Temple, Niimi City, Okayama</p>
+            <div class="cf-stats">
+              <div class="cf-stat">
+                <span class="num">125<small style="font-size:.9rem">%</small></span>
+                <span class="label">達成率 / Achieved</span>
+              </div>
+              <div class="cf-stat">
+                <span class="num">¥1,254,000</span>
+                <span class="label">支援総額 / Total</span>
+              </div>
+              <div class="cf-stat">
+                <span class="num">92</span>
+                <span class="label">支援者 / Supporters</span>
+              </div>
+            </div>
+            <span class="cf-badge">成立 / Successful · 2022</span>
+            <p class="cf-desc">
+              1200年の歴史を持つ曹洞宗の寺院・済渡寺の文化継承を目的とした
+              寄付型クラウドファンディングを支援。<br>
+              <span style="color:#aaa">Supported a donation-based crowdfunding campaign for a 1,200-year-old Zen Buddhist temple to preserve its cultural heritage.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="cf-card">
+          <img src="images/readyfor-meijo.png" alt="名城大学ヨット部 Readyfor">
+          <div class="cf-info">
+            <p class="cf-title">名城大学体育会ヨット部 世界選手権</p>
+            <p class="cf-title-en">Meijo University Yacht Club — World Championship</p>
+            <div class="cf-stats">
+              <div class="cf-stat">
+                <span class="num">625<small style="font-size:.9rem">%</small></span>
+                <span class="label">達成率 / Achieved</span>
+              </div>
+              <div class="cf-stat">
+                <span class="num">¥1,876,000</span>
+                <span class="label">支援総額 / Total</span>
+              </div>
+              <div class="cf-stat">
+                <span class="num">106</span>
+                <span class="label">支援者 / Supporters</span>
+              </div>
+            </div>
+            <span class="cf-badge">成立 / Successful · 2024</span>
+            <p class="cf-desc">
+              25年ぶりの世界選手権出場を果たした名城大学ヨット部の
+              遠征資金調達を寄付型クラウドファンディングで支援。<br>
+              <span style="color:#aaa">Supported the fundraising campaign for Meijo University Yacht Club's first World Championship appearance in 25 years.</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEDIA -->
+    <div class="works-block">
+      <p class="works-label">Media Coverage &nbsp;/&nbsp; メディア掲載実績</p>
+      <div class="media-grid">
+        <div class="media-card">
+          <img src="images/asahi-national.png" alt="朝日新聞全国版掲載">
+          <div class="media-caption">
+            <span class="media-source">朝日新聞（全国版）/ Asahi Shimbun — National Edition</span>
+            <span class="media-date">2022年9月7日</span>
+          </div>
+        </div>
+        <div class="media-card">
+          <img src="images/asahi-okayama.png" alt="朝日新聞岡山版掲載">
+          <div class="media-caption">
+            <span class="media-source">朝日新聞（岡山版）/ Asahi Shimbun — Okayama</span>
+            <span class="media-date">2021年6月23日</span>
+          </div>
+        </div>
+        <div class="media-card">
+          <img src="images/rsk-tv.png" alt="RSK山陽放送 夕方ニュース">
+          <div class="media-caption">
+            <span class="media-source">RSK山陽放送（TBS系）/ RSK Sanyo Broadcasting</span>
+            <span class="media-date">2022年6月30日 夕方ニュース放映</span>
+          </div>
+        </div>
+        <div class="media-card" style="background:var(--charcoal); display:flex; flex-direction:column; justify-content:center; padding:40px;">
+          <p style="color:rgba(255,255,255,.5); font-size:.82rem; line-height:2.2; margin:0;">
+            その他掲載媒体<br>
+            <span style="color:rgba(255,255,255,.7)">
+              じゃらん（コンビニエンスストア版）<br>
+              るるぶ（関西中国四国版）<br>
+              NHK岡山 / OHK岡山放送<br>
+              RSKラジオ / 備北民報
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNS & VIDEO -->
+    <div class="works-block">
+      <p class="works-label">SNS &amp; Video Production &nbsp;/&nbsp; SNS・動画実績</p>
+      <div class="sns-grid">
+        <div class="sns-photo-wrap">
+          <img src="images/seminar.png" alt="講演会登壇写真">
+          <p style="font-size:.75rem; color:var(--grey); margin-top:.6rem;">
+            スガワラくん（登録者120万人）主催講演会 運営・登壇 / Seminar co-organized with 1.2M subscriber YouTuber
+          </p>
+        </div>
+        <div class="sns-stats">
+          <div class="stat-row">
+            <div class="stat-num">1.2M</div>
+            <p class="stat-desc-ja">Youtuber講演会のSNS運用・共同登壇</p>
+            <p class="stat-desc-en">SNS management &amp; co-speaker for a 1.2M subscriber YouTuber seminar</p>
+          </div>
+          <div class="stat-row">
+            <div class="stat-num">450+</div>
+            <p class="stat-desc-ja">TikTokライブ 同時接続数</p>
+            <p class="stat-desc-en">Peak concurrent viewers in a single TikTok Live broadcast</p>
+          </div>
+          <div class="stat-row">
+            <div class="stat-num">175</div>
+            <p class="stat-desc-ja">1配信で獲得した新規登録者数</p>
+            <p class="stat-desc-en">New followers gained in a single live broadcast</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sugawara-wrap" style="margin-top:48px;">
+        <img src="images/sugawara.jpg" alt="菅原由一先生 講演会">
+        <div class="sugawara-text">
+          <h4>脱税理士スガワラくん 講演会<br>SNS戦略・共同開催</h4>
+          <p>
+            登録者120万人超のYouTubeチャンネル「脱税理士スガワラくん」を持つ
+            菅原由一氏の講演会において、SNS運用全般を担当。
+            自身も登壇講師として参加。
+          </p>
+          <p class="en">
+            Handled full SNS strategy for seminars featuring Yoshikazu Sugawara,
+            a YouTuber with 1.2M+ subscribers known for tax and business advice.
+            Also served as a co-speaker at the events.
+          </p>
+          <p style="font-size:.75rem; color:var(--grey); margin-top:.8rem;">
+            ※掲載許可取得済み / Published with permission
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── COMPANY ─── -->
+<section id="company">
+  <div class="section-header">
+    <span class="section-title-en">Company</span>
+    <span class="section-rule"></span>
+    <span class="section-title-ja">会社概要</span>
+  </div>
+
+  <div class="company-table">
+    <div class="company-row">
+      <span class="company-key">Company</span>
+      <span class="company-val">
+        <span class="ja">合同会社ウィズウイングス</span>
+        <span class="en">With Wings LLC</span>
+      </span>
+    </div>
+    <div class="company-row">
+      <span class="company-key">Representative</span>
+      <span class="company-val">
+        <span class="ja">柴田 道子</span>
+        <span class="en">Michiko Shibata</span>
+      </span>
+    </div>
+    <div class="company-row">
+      <span class="company-key">Location</span>
+      <span class="company-val">
+        <span class="ja">岡山県岡山市北区芳賀5113-132</span>
+        <span class="en">Haga 5113-132, Kita-ku, Okayama City, Okayama, Japan</span>
+      </span>
+    </div>
+    <div class="company-row">
+      <span class="company-key">Established</span>
+      <span class="company-val">
+        <span class="ja">2022年</span>
+        <span class="en">2022</span>
+      </span>
+    </div>
+    <div class="company-row">
+      <span class="company-key">Business</span>
+      <span class="company-val">
+        <span class="ja">PRコンサルティング・動画制作・輸入販売支援</span>
+        <span class="en">PR Consulting / Video Production / Import &amp; Japan Market Entry Support</span>
+      </span>
+    </div>
+    <div class="company-row">
+      <span class="company-key">Contact</span>
+      <span class="company-val">
+        <span class="en">withwingsllc@gmail.com</span>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-title-en">Contact</span>
+    <span class="section-rule"></span>
+    <span class="section-title-ja">お問い合わせ</span>
+  </div>
+
+  <div class="contact-grid">
+
+    <!-- 日本語 -->
+    <div class="contact-card">
+      <p class="contact-lang">Japanese Inquiries &nbsp;/&nbsp; 日本語でのお問い合わせ</p>
+      <h3>お気軽にご連絡ください</h3>
+      <p>
+        サービスに関するご相談、お見積もりのご依頼など、
+        まずはメールにてお気軽にお問い合わせください。
+        2営業日以内にご返信いたします。
+      </p>
+      <p class="contact-note">件名に「お問い合わせ」とご入力ください。</p>
+      <a href="mailto:withwingsllc@gmail.com?subject=お問い合わせ" class="contact-btn">
+        メールを送る
+      </a>
+      <div class="contact-addr">
+        合同会社ウィズウイングス<br>
+        岡山県岡山市北区芳賀5113-132<br>
+        withwingsllc@gmail.com
+      </div>
+    </div>
+
+    <!-- English -->
+    <div class="contact-card dark">
+      <p class="contact-lang">English Inquiries &nbsp;/&nbsp; 海外からのお問い合わせ</p>
+      <h3>We welcome overseas inquiries.</h3>
+      <p>
+        We are actively seeking partnerships with overseas brands
+        interested in the Japanese market.<br>
+        Please contact us by email in English.
+        We will reply within 2 business days.
+      </p>
+      <p class="contact-note">Please use "Inquiry from [Your Company Name]" as the subject line.</p>
+      <a href="mailto:withwingsllc@gmail.com?subject=Inquiry from " class="contact-btn">
+        Send us an Email
+      </a>
+      <div class="contact-addr">
+        With Wings LLC<br>
+        Okayama, Japan<br>
+        withwingsllc@gmail.com
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>© 2025 With Wings LLC / 合同会社ウィズウイングス &nbsp;·&nbsp; Okayama, Japan</p>
+</footer>
+
+</body>
+</html>
