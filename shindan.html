@@ -709,10 +709,8 @@
     .booking-points { list-style:none; max-width:600px; margin:1.8rem auto 0; text-align:left; }
     .booking-points li { font-size:.86rem; color:var(--mid); padding:.55rem 0 .55rem 1.4rem; position:relative; border-bottom:1px solid var(--rule); }
     .booking-points li::before { content:"\2014"; position:absolute; left:0; color:var(--grey); }
-    .booking-frame { max-width:820px; margin:0 auto; background:var(--white); border:1px solid var(--rule); }
-    .booking-frame iframe { display:block; width:100%; min-height:1000px; border:0; }
+    .booking-widget { max-width: 860px; margin: 0 auto; }
     .booking-fallback { text-align:center; margin-top:2.4rem; font-size:.8rem; color:var(--grey); line-height:2; }
-    @media (max-width:768px){ .booking-frame iframe{ min-height:1120px; } }
   </style>
 </head>
 <body>
@@ -745,8 +743,14 @@
     </ul>
   </div>
 
-  <div class="booking-frame">
-    <iframe src="https://timerex.net/s/withwingsllc/0e48168c" title="無料広報診断 予約カレンダー" loading="lazy"></iframe>
+  <div class="booking-widget">
+    <!-- Begin TimeRex Widget -->
+    <div id="timerex_calendar" data-url="https://timerex.net/s/withwingsllc/0e48168c"></div>
+    <script id="timerex_embed" src="https://asset.timerex.net/js/embed.js"></script>
+    <script type="text/javascript">
+      TimerexCalendar();
+    </script>
+    <!-- End TimeRex Widget -->
   </div>
 
   <p class="booking-fallback">
